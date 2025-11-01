@@ -1,11 +1,33 @@
 import { homedir } from 'node:os';
-import { chdir, cwd } from 'node:process';
+import { chdir, cwd, stdin as input, stdout as output } from 'node:process';
+import { createInterface } from 'node:readline/promises';
 import { printCurrentDir, printWelcome } from '../utils/print.js';
+import exitManager from '../utils/exit.js';
 import { setCurrentDir } from './userState.js';
+
+export const rl = createInterface({ input, output });
 
 export const startManager = async () => {
   chdir(homedir());
   setCurrentDir(cwd());
   printWelcome();
   printCurrentDir();
+
+  while (true) {
+    try {
+      const inputLine = (await rl.question('> ')).trim();
+
+      if (!inputLine) {
+        printCurrentDir();
+        continue;
+      }
+    } catch (error) {
+      if (error.name === 'AbortError' || error.code === 'ABORT_ERR') {
+        exitManager();
+      } else {
+        console.log('Operation failed');
+        printCurrentDir();
+      }
+    }
+  }
 };

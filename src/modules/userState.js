@@ -1,6 +1,6 @@
-import { cwd } from 'node:process';
+import { argv, cwd } from 'node:process';
 
-export const getUsername = (args = process.argv.slice(2)) => {
+export const getUsername = (args = argv.slice(2)) => {
   const usernameArg = args.find((arg) => arg.startsWith('--username='));
   return usernameArg ? usernameArg.split('=')[1] : 'Guest';
 };
