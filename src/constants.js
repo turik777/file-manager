@@ -1,3 +1,4 @@
+import { arch, cpus, EOL, homedir, userInfo } from 'node:os';
 import exitManager from './utils/exit.js';
 import goUp from './modules/nwd/goUp.js';
 import changeDirectory from './modules/nwd/changeDirectory.js';
@@ -8,6 +9,19 @@ import createDirectory from './modules/fs/createDirectory.js';
 import renameFile from './modules/fs/renameFile.js';
 import copyFile from './modules/fs/copyFile.js';
 import deleteFile from './modules/fs/deleteFile.js';
+
+const osCommands = {
+  '--EOL': () => console.log(JSON.stringify(EOL)),
+  '--cpus': () => {
+    console.log(`Overall amount of CPUs: ${cpus().length}`);
+    cpus().map((cpu, index) =>
+      console.log(`Core ${index + 1}: ${cpu.model} - ${(cpu.speed / 1000).toFixed(2)} GHz`)
+    );
+  },
+  '--homedir': () => console.log(homedir()),
+  '--username': () => console.log(userInfo().username),
+  '--architecture': () => console.log(arch())
+};
 
 export const mainCommands = {
   '.exit': exitManager,
@@ -30,4 +44,5 @@ export const mainCommands = {
     await copyFile(src, dest, true);
   },
   rm: deleteFile,
+  os: async (args) => (osCommands[args] ? osCommands[args]() : console.log('Invalid input')),
 };
