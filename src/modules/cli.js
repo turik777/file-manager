@@ -23,10 +23,11 @@ export const startManager = async () => {
         continue;
       }
 
-      const action = mainCommands[inputLine];
+      const [cmd, arg] = inputLine.split(' ');
+      const action = mainCommands[cmd];
 
       if (action) {
-        await action();
+        await action(arg);
       } else {
         console.log('Invalid input');
       }
