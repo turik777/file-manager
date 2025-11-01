@@ -9,6 +9,7 @@ import createDirectory from './modules/fs/createDirectory.js';
 import renameFile from './modules/fs/renameFile.js';
 import copyFile from './modules/fs/copyFile.js';
 import deleteFile from './modules/fs/deleteFile.js';
+import calculateHash from './modules/hash/calculateHash.js';
 
 const osCommands = {
   '--EOL': () => console.log(JSON.stringify(EOL)),
@@ -45,4 +46,5 @@ export const mainCommands = {
   },
   rm: deleteFile,
   os: async (args) => (osCommands[args] ? osCommands[args]() : console.log('Invalid input')),
+  hash: calculateHash,
 };
