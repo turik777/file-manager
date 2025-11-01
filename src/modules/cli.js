@@ -1,6 +1,7 @@
 import { homedir } from 'node:os';
 import { chdir, cwd, stdin as input, stdout as output } from 'node:process';
 import { createInterface } from 'node:readline/promises';
+import { mainCommands } from '../constants.js';
 import { printCurrentDir, printWelcome } from '../utils/print.js';
 import exitManager from '../utils/exit.js';
 import { setCurrentDir } from './userState.js';
@@ -21,6 +22,16 @@ export const startManager = async () => {
         printCurrentDir();
         continue;
       }
+
+      const action = mainCommands[inputLine];
+
+      if (action) {
+        await action();
+      } else {
+        console.log('Invalid input');
+      }
+
+      printCurrentDir();
     } catch (error) {
       if (error.name === 'AbortError' || error.code === 'ABORT_ERR') {
         exitManager();
