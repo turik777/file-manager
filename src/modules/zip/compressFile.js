@@ -1,0 +1,14 @@
+import { basename, extname, join } from 'node:path';
+import { createReadStream, createWriteStream } from 'node:fs';
+import { pipeline } from 'node:stream/promises';
+import { styleText } from 'node:util'
+import { createBrotliCompress } from 'node:zlib';
+
+const compressFile = async (path, newPath) => {
+  const readStream = createReadStream(path);
+  const writeStream = createWriteStream(newPath);
+  await pipeline(readStream, createBrotliCompress(), writeStream);
+  console.log('File compressed successfully!');
+};
+
+export default compressFile;
