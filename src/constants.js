@@ -1,4 +1,5 @@
 import { arch, cpus, EOL, homedir, userInfo } from 'node:os';
+import { styleText } from 'node:util'
 import exitManager from './utils/exit.js';
 import goUp from './modules/nwd/goUp.js';
 import changeDirectory from './modules/nwd/changeDirectory.js';
@@ -14,16 +15,16 @@ import compressFile from './modules/zip/compressFile.js';
 import decompressFile from './modules/zip/decompressFile.js';
 
 const osCommands = {
-  '--EOL': () => console.log(JSON.stringify(EOL)),
+  '--EOL': () => console.log(styleText('magentaBright', JSON.stringify(EOL))),
   '--cpus': () => {
-    console.log(`Overall amount of CPUs: ${cpus().length}`);
+    console.log(styleText('magentaBright', `Overall amount of CPUs: ${cpus().length}`));
     cpus().map((cpu, index) =>
-      console.log(`Core ${index + 1}: ${cpu.model} - ${(cpu.speed / 1000).toFixed(2)} GHz`)
+      console.log(`${styleText('cyanBright', `Core ${index + 1}:`)} ${styleText('greenBright', cpu.model)} ${styleText('blueBright', `- ${(cpu.speed / 1000).toFixed(2)} GHz`)}`)
     );
   },
-  '--homedir': () => console.log(homedir()),
-  '--username': () => console.log(userInfo().username),
-  '--architecture': () => console.log(arch())
+  '--homedir': () => console.log(styleText('magentaBright', homedir())),
+  '--username': () => console.log(styleText('magentaBright', userInfo().username)),
+  '--architecture': () => console.log(styleText('magentaBright', arch()))
 };
 
 export const mainCommands = {

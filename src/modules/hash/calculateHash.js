@@ -1,5 +1,6 @@
 import { createReadStream } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { styleText } from 'node:util'
 
 const calculateHash = async (path) => {
   const stream = createReadStream(path);
@@ -7,8 +8,8 @@ const calculateHash = async (path) => {
   for await (const chunk of stream) {
     hash.update(chunk);
   }
-  console.log(hash.digest('hex'));
-  console.log('Hash calculated successfully!');
+  console.log(styleText('magentaBright', hash.digest('hex')));
+  console.log(styleText(['greenBright', 'dim'], 'Hash calculated successfully!'));
 };
 
 export default calculateHash;

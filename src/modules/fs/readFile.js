@@ -4,9 +4,9 @@ import { styleText } from 'node:util'
 
 const readFile = async (path) => {
   const stream = createReadStream(path);
-  stream.on('data', chunk => process.stdout.write(`${chunk}\n`));
+  stream.on('data', chunk => process.stdout.write(styleText('magentaBright', `${chunk}\n`)));
   await once(stream, 'end');
-  console.log(styleText('greenBright', 'File read successfully!'));
+  console.log(styleText(['greenBright', 'dim'], 'File read successfully!'));
 };
 
 export default readFile;

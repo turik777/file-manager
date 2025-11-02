@@ -8,7 +8,7 @@ const compressFile = async (path, newPath) => {
   const readStream = createReadStream(path);
   const writeStream = createWriteStream(newPath);
   await pipeline(readStream, createBrotliCompress(), writeStream);
-  console.log('File compressed successfully!');
+  console.log(styleText(['greenBright', 'dim'], 'File compressed successfully!'));
 };
 
 export default compressFile;

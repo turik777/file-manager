@@ -1,6 +1,7 @@
 import { homedir } from 'node:os';
 import { chdir, cwd, stdin as input, stdout as output } from 'node:process';
 import { createInterface } from 'node:readline/promises';
+import { styleText } from 'node:util'
 import { mainCommands } from '../constants.js';
 import { printCurrentDir, printWelcome } from '../utils/print.js';
 import exitManager from '../utils/exit.js';
@@ -28,9 +29,11 @@ export const startManager = async () => {
       const action = mainCommands[cmd];
 
       if (action) {
+        console.log(styleText(['greenBright', 'dim'], `Command "${inputLine}" in progress...`));
         await action(args);
+        if (cmd === 'os') console.log(styleText(['green', 'dim'], `Command "${inputLine}" is done!`));
       } else {
-        console.log('Invalid input');
+        console.log(styleText('redBright', 'Invalid input'));
       }
 
       printCurrentDir();
@@ -38,7 +41,7 @@ export const startManager = async () => {
       if (error.name === 'AbortError' || error.code === 'ABORT_ERR') {
         exitManager();
       } else {
-        console.log('Operation failed');
+        console.log(`${styleText('redBright', 'Operation failed:')} ${styleText(['redBright' , 'dim'], error.message)}`);
         printCurrentDir();
       }
     }

@@ -8,7 +8,7 @@ const decompressFile = async (path, newPath) => {
   const readStream = createReadStream(path);
   const writeStream = createWriteStream(newPath);
   await pipeline(readStream, createBrotliDecompress(), writeStream);
-  console.log('File decompressed successfully!');
+  console.log(styleText(['greenBright', 'dim'], 'File decompressed successfully!'));
 };
 
 export default decompressFile;

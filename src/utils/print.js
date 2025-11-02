@@ -1,9 +1,10 @@
+import { styleText } from 'node:util'
 import { currentDir, username } from "../modules/userState.js";
 
 export const printWelcome = () => {
-  console.log(`Welcome to the File Manager, ${username}!`);
+  console.log(styleText('greenBright', `Welcome to the File Manager, ${username}!`));
 }
 
 export const printCurrentDir = () => {
-  console.log(`You are currently in ${currentDir}`);
+  console.log(styleText('yellowBright', `You are currently in ${currentDir}`));
 }

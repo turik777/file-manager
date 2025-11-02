@@ -1,4 +1,5 @@
 import { readdir } from 'node:fs/promises';
+import { styleText } from 'node:util'
 import { currentDir } from '../userState.js';
 
 const listFiles = async () => {
@@ -13,7 +14,7 @@ const listFiles = async () => {
       : a.Name.localeCompare(b.Name)
     );
   console.table(table);
-  console.log('List printed successfully!');
+  console.log(styleText(['greenBright', 'dim'], 'List printed successfully!'));
 };
 
 export default listFiles;
