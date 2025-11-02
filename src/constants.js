@@ -48,7 +48,7 @@ export const mainCommands = {
     await copyFile(src, dest, true);
   },
   rm: deleteFile,
-  os: async (args) => (osCommands[args] ? osCommands[args]() : console.log('Invalid input')),
+  os: async (args) => (osCommands[args] ? osCommands[args]() : console.log(styleText('redBright', 'Invalid input'))),
   hash: calculateHash,
   compress: async (args) => {
     const [src, dest] = args.split(' ');
