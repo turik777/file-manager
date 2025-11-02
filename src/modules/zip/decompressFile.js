@@ -5,8 +5,10 @@ import { styleText } from 'node:util'
 import { createBrotliDecompress } from 'node:zlib';
 
 const decompressFile = async (path, newPath) => {
+  const fileName = basename(path, extname(path));
+  const destination = join(newPath, fileName);
   const readStream = createReadStream(path);
-  const writeStream = createWriteStream(newPath);
+  const writeStream = createWriteStream(destination);
   await pipeline(readStream, createBrotliDecompress(), writeStream);
   console.log(styleText(['greenBright', 'dim'], 'File decompressed successfully!'));
 };
